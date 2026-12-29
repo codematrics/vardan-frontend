@@ -8,12 +8,25 @@ npm run dev       # http://localhost:5173, sends /api to the development server 
 npm run build     # makes dist/, which the server's "npm start" serves
 ```
 
-Set the `API_URL` environment variable if the API runs somewhere else during development.
+## Backend address
+
+`BACKEND_URL` says which server gets the `/api` requests. The browser always calls `/api` on this site's own address.
+
+| Where | Set in | Value |
+|---|---|---|
+| `npm run dev` | `.env.development` | `http://127.0.0.1:4101` |
+| `npm run dev:staging` | `.env.staging` | `http://127.0.0.1:4102` |
+| Vercel, `main` | Vercel, Production | the live backend |
+| Vercel, other branches | Vercel, Preview | a staging backend with its own database |
+
+For a change only on your PC, put `BACKEND_URL` in `.env.development.local`, which stays out of git.
+On Vercel the address is read while building, so redeploy after changing it.
+A build without `BACKEND_URL` stops with a message. These files go into git, so never put a password in them.
 
 ## Free online demo (Vercel)
 
-Import this repository in Vercel as a Vite project. `vercel.json` sends `/api` to the backend:
-change `https://vardan-backend.vercel.app` there if your backend has another address. The server's README has the rest.
+Import this repository in Vercel and set `BACKEND_URL` to the backend's address, without `/api`. `vercel.mjs` has the rest of the settings,
+and the server's README has the other steps.
 
 ## Branches and environments
 
