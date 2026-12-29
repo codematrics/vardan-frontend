@@ -10,6 +10,11 @@ npm run build     # makes dist/, which the server's "npm start" serves
 
 Set the `API_URL` environment variable if the API runs somewhere else during development.
 
+## Free online demo (Vercel)
+
+Import this repository in Vercel as a Vite project. `vercel.json` sends `/api` to the backend:
+change `https://vardan-backend.vercel.app` there if your backend has another address. The server's README has the rest.
+
 ## Branches and environments
 
 | Branch | Environment | What it is for |

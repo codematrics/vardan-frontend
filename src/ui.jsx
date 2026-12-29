@@ -83,6 +83,15 @@ export function PagedTable({ rows, ...props }) {
   return <><Table rows={shown.length ? shown : rows.slice(0, PAGE_SIZE)} {...props} /><Pager page={page} total={rows.length} onPage={setPage} /></>;
 }
 
+// Online copies have no Chrome on the server, so there the browser's print window makes the PDF.
+export function PdfButtons({ busy, onSave, onPrint }) {
+  const { hosted } = useApp();
+  return <>
+    {!hosted && <Button disabled={busy} onClick={onSave}>{busy ? 'Working…' : 'Save as PDF'}</Button>}
+    <Button kind="primary" disabled={busy} onClick={onPrint}>{hosted ? 'Print / Save as PDF' : 'Print'}</Button>
+  </>;
+}
+
 export function useLoad(path) {
   const [state, setState] = useState({});
   const [turn, setTurn] = useState(0);

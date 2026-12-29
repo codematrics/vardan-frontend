@@ -7,14 +7,14 @@ import { Button, Confirm, Head, Table, useApp, useLoad, Waiting } from '../ui.js
 export default function PatientPage() {
   const { id } = useParams();
   const go = useNavigate();
-  const { say, fail, canTest, isAdmin } = useApp();
+  const { say, fail, canTest, isAdmin, hosted } = useApp();
   const { data, error } = useLoad(`/patients/${id}`);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!data) return <Waiting error={error} />;
   const p = data.patient;
   const small = (label, to) => <Button kind="small" onClick={() => go(to)}>{label}</Button>;
-  const exportAll = () => { setBusy(true); download(`/pdf/patient/${id}`).then((n) => say(`Saved ${n}`), fail).finally(() => setBusy(false)); };
+  const exportAll = () => { if (hosted) { window.open(`/print/patient/${id}?print`); return; } setBusy(true); download(`/pdf/patient/${id}`).then((n) => say(`Saved ${n}`), fail).finally(() => setBusy(false)); };
   return <>
     <Head title={p.name} sub={`No. ${p.no}, ${p.age} years, ${p.sex}`}>
       <Button onClick={() => go('edit')}>Edit</Button><Button onClick={() => go('bill')}>New bill</Button>

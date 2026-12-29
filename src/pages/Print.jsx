@@ -1,4 +1,5 @@
-import { useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { showDate } from '../api.js';
 import { BillSheet, ReportSheet } from '../Sheets.jsx';
 import { useApp, useLoad, Waiting } from '../ui.jsx';
@@ -8,6 +9,13 @@ export default function Print() {
   const { kind, id } = useParams();
   const { clinic } = useApp();
   const { data, error } = useLoad({ report: `/tests/${id}`, bill: `/bills/${id}`, patient: `/patients/${id}/everything` }[kind]);
+  const ask = useSearchParams()[0].has('print'); // opened by a person, not by the server
+  const ready = !!data;
+  useEffect(() => {
+    if (!ready || !ask) return undefined;
+    const t = setTimeout(() => window.print(), 400);
+    return () => clearTimeout(t);
+  }, [ready, ask]);
   if (!data) return <Waiting error={error} />;
   const { patient: p } = data;
   return (

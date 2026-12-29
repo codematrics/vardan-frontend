@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api, download } from '../api.js';
 import { ReportSheet } from '../Sheets.jsx';
 import { Complaint, Documents, Evaluation, Interpretation, Recommendations } from '../TestFields.jsx';
-import { Button, Head, Paper, SaveStatus, useApp, useAutosave, useLoad, Waiting } from '../ui.jsx';
+import { Button, Head, Paper, PdfButtons, SaveStatus, useApp, useAutosave, useLoad, Waiting } from '../ui.jsx';
 
 export default function Report() {
   const { id } = useParams();
@@ -28,8 +28,7 @@ export default function Report() {
       <SaveStatus status={auto.status} />
       {canTest && <Button aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'Close editing' : 'Edit report'}</Button>}
       <Button onClick={() => go(`/patients/${patient.id}/bill?test=${id}`)}>Create bill</Button>
-      <Button disabled={busy} onClick={after(async () => say(`Saved ${await download(`/pdf/report/${id}`)}`))}>{busy ? 'Working…' : 'Save as PDF'}</Button>
-      <Button kind="primary" disabled={busy} onClick={after(() => window.print())}>Print</Button>
+      <PdfButtons busy={busy} onSave={after(async () => say(`Saved ${await download(`/pdf/report/${id}`)}`))} onPrint={after(() => window.print())} />
     </Head>
     {editing && <div className="no-print">
       <p className="muted">Changes are saved to the test and shown on the report below as you type.</p>

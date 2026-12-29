@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, download } from '../api.js';
+import { api, download, shrinkImage } from '../api.js';
 import { Button, Check, Confirm, Field, Head, Tabs, useApp, useLoad, Waiting } from '../ui.jsx';
 
 const TABS = [['clinic', 'Clinic and audiologist'], ['prices', 'Price list'], ['lines', 'Saved lines'], ['counters', 'Numbering'], ['backup', 'Backup'], ['users', 'Staff accounts'], ['account', 'My password']];
@@ -31,10 +31,8 @@ function Clinic({ start, save }) {
       const file = e.target.files[0];
       e.target.value = '';
       if (!file) return;
-      if (file.size > 2_000_000) { fail(new Error('The picture must be smaller than 2 MB.')); return; }
-      const r = new FileReader();
-      r.onload = () => setC((x) => ({ ...x, [k]: r.result }));
-      r.readAsDataURL(file);
+      if (file.size > 15_000_000) { fail(new Error('The picture must be smaller than 15 MB.')); return; }
+      shrinkImage(file).then((data) => setC((x) => ({ ...x, [k]: data })), fail);
     };
     return <div><h2>{label}</h2><div className="picture">{c[k] ? <img src={c[k]} alt={label} /> : 'None'}</div>
       <label className="btn small">Choose image<input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={choose} /></label> {c[k] && <Button kind="small" onClick={() => setC({ ...c, [k]: '' })}>Remove</Button>}</div>;
@@ -81,11 +79,13 @@ function Counters({ start, save }) {
 }
 
 function Backup() {
-  const { say, fail, refresh } = useApp();
+  const { say, fail, refresh, hosted } = useApp();
   const { data, error, reload } = useLoad('/backup');
   const [file, setFile] = useState(null);
   const [busy, setBusy] = useState(false);
   const work = (job) => async () => { setBusy(true); try { await job(); reload(); } catch (e) { fail(e); } setBusy(false); };
+  if (hosted) return <section className="card"><h2>Save a backup</h2><p>This online copy does not keep backups by itself. The file holds patient data but not staff accounts.</p>
+    <Button disabled={busy} onClick={work(async () => say(`Saved ${await download('/backup/download')}`))}>Save a backup to this PC</Button></section>;
   if (!data) return <Waiting error={error} />;
   return <>
     <section className="card"><h2>Back up now</h2><p>The server saves one backup file per day, refreshes it every hour while it runs, and keeps the last 30 days.</p>
