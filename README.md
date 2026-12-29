@@ -3,7 +3,7 @@
 The screens, audiogram and printed sheets, in React (Vite). It needs the API from the separate server repository.
 
 ```
-npm install
+npm install       # Node 22 or newer
 npm run dev       # http://localhost:5173, sends /api to the development server on port 4101
 npm run build     # makes dist/, which the server's "npm start" serves
 ```
@@ -20,12 +20,12 @@ npm run build     # makes dist/, which the server's "npm start" serves
 | Vercel, other branches | Vercel, Preview | a staging backend with its own database |
 
 For a change only on your PC, put `BACKEND_URL` in `.env.development.local`, which stays out of git.
-On Vercel the address is read while building, so redeploy after changing it.
-A build without `BACKEND_URL` stops with a message. These files go into git, so never put a password in them.
+On Vercel, `middleware.js` reads it for each request; redeploy after changing it.
+Without a right `BACKEND_URL` the site shows a message instead of the sign-in page. These files go into git, so never put a password in them.
 
 ## Free online demo (Vercel)
 
-Import this repository in Vercel and set `BACKEND_URL` to the backend's address, without `/api`. `vercel.mjs` has the rest of the settings,
+Import this repository in Vercel and set `BACKEND_URL` to the backend's address, without `/api`. `vercel.json` has the rest of the settings,
 and the server's README has the other steps.
 
 ## Branches and environments
