@@ -12,6 +12,7 @@ small, .muted { color: var(--muted); font-size: 12px; font-weight: 400; }
 .side { background: var(--navy); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding-bottom: 12px; }
 .side .logo { background: #fff; border-radius: 9px; margin: 14px 14px 18px; padding: 8px; text-align: center; color: var(--navy); font-size: 12px; letter-spacing: 1px; }
 .side .logo img { width: 100%; display: block; }
+.env { position: fixed; left: 50%; top: 0; transform: translateX(-50%); z-index: 5; background: #8a4b00; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 12px; border-radius: 0 0 6px 6px; text-transform: capitalize; pointer-events: none; }
 .side a, .signout { color: #fff; text-decoration: none; padding: 11px 20px; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .side a:hover, .signout:hover { background: #ffffff1a; } .side a.active { background: var(--active); font-weight: 600; } .signout { margin-top: auto; }
 main { padding: 16px 28px 24px; width: 100%; max-width: 1280px; }

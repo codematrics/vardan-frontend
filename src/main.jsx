@@ -80,6 +80,7 @@ function App() {
           </Route>
         </Routes>
       )}
+      {session.env && session.env !== 'production' && <div className="env no-print">{session.env}: test data only</div>}
       {toast && <div role="status" className={`toast ${toast.bad ? 'bad' : ''}`}>{toast.text}</div>}
     </AppContext.Provider>
   );
